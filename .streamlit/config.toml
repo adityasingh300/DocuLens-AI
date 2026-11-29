@@ -1,0 +1,26 @@
+[browser]
+gatherUsageStats = false
+
+[server]
+maxUploadSize = 200
+headless = true
+
+[theme]
+primaryColor = "#4F46E5"
+font = "sans-serif"
+
+[theme.light]
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+
+[theme.dark]
+backgroundColor = "#101522"
+secondaryBackgroundColor = "#1B2334"
+textColor = "#EBEFF8"
+
+[theme.sidebar]
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#202B40"
+textColor = "#ECF1F9"
+primaryColor = "#A5B4FC"
