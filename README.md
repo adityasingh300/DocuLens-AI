@@ -7,6 +7,9 @@
 ### Grounded RAG Q&A · Exact-Quote Verification · Local Phrase Search · Reading Notebook · Map-Reduce Summarization
 
 <p>
+  <a href="https://doculens-ai-rag.streamlit.app/">
+    <img src="https://img.shields.io/badge/Live_Demo-Streamlit_App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white"/>
+  </a>
   <img src="https://img.shields.io/badge/Python-3.11-1E293B?style=for-the-badge&logo=python"/>
   <img src="https://img.shields.io/badge/Streamlit-1.67-1E293B?style=for-the-badge&logo=streamlit"/>
   <img src="https://img.shields.io/badge/LangChain-RAG_Pipeline-1E293B?style=for-the-badge&logo=langchain"/>
@@ -15,6 +18,10 @@
   <img src="https://img.shields.io/badge/Pytest-33_Passing-15803D?style=for-the-badge&logo=pytest"/>
   <img src="https://img.shields.io/badge/Ruff-Checked-1E293B?style=for-the-badge&logo=ruff"/>
   <img src="https://img.shields.io/badge/License-MIT-4F46E5?style=for-the-badge"/>
+</p>
+
+<p>
+  👉 <a href="https://doculens-ai-rag.streamlit.app/"><strong>Launch Live App on Streamlit Cloud (doculens-ai-rag.streamlit.app)</strong></a>
 </p>
 
 <p>
@@ -189,7 +196,7 @@ All **33 automated tests** pass (`pytest`), covering actual PDF extraction, recu
   docker build -t doculens-ai .
   docker run --rm --env-file .env -p 127.0.0.1:8501:8501 doculens-ai
   ```
-- **Streamlit Community Cloud:** Select `app.py` with **Python 3.11**, and configure `OPENAI_API_KEY` in Secrets (optional — the sample walkthrough, Find Text, PDF Preview, and Notebook work without an API key).
+- **Streamlit Community Cloud (Live):** Deployed at [doculens-ai-rag.streamlit.app](https://doculens-ai-rag.streamlit.app/) (`app.py`, Python 3.11). Configure `OPENAI_API_KEY` in Secrets to enable AI Chat & Overview analysis (the sample walkthrough, Find Text, PDF Preview, and Notebook work without an API key).
 
 ---
 
