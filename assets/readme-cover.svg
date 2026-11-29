@@ -1,0 +1,12 @@
+<svg viewBox="0 0 1120 244" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc"><title id="title">DocuLens AI</title><desc id="desc">A document assistant with a page reference from the Northbank Reading Room sample.</desc>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#747391"/></pattern></defs>
+<rect width="1120" height="244" rx="17" fill="#202139"/><rect x="19" y="19" width="1082" height="206" rx="8" fill="none" stroke="#4c4b69"/>
+<path d="M640 20H1100V225H640Z" fill="url(#dots)" opacity=".65"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="54" y="69" font-size="14" fill="#CECCE4" letter-spacing="1">INTELLIGENT PDF ASSISTANT</text>
+<text x="49" y="145" font-size="76" font-family="Georgia,serif" fill="#F8F5EA" letter-spacing="-3">DocuLens AI</text>
+<text x="55" y="190" font-size="20" fill="#DFDDF2">PDF chat, page search and a reading notebook.</text></g>
+<g transform="rotate(-4 836 125)"><rect x="713" y="36" width="285" height="173" rx="5" fill="#C4C1DD" transform="rotate(8 848 126)"/><rect x="707" y="34" width="286" height="174" rx="5" fill="#FFFDF3" stroke="#9894A9"/>
+<g font-family="Arial,Helvetica,sans-serif"><text x="730" y="64" fill="#5148AC" font-size="10" font-weight="bold" letter-spacing="1">NORTHBANK READING ROOM</text>
+<text x="729" y="100" fill="#2E2F44" font-size="27" font-family="Georgia,serif">Attendance</text>
+<rect x="729" y="117" width="85" height="21" fill="#DFECA7"/><text x="732" y="132" fill="#2E2F44" font-size="15">184 visits</text>
+<path d="M730 151h185m-185 9h156" stroke="#C5C2B4" stroke-width="3"/><text x="730" y="189" fill="#5A5B68" font-size="10">Pilot notes</text><text x="947" y="189" fill="#5148AC" font-weight="bold" font-size="11">02</text></g></g></svg>
