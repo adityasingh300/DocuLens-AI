@@ -1,24 +1,129 @@
-# DocuLens AI
+<div align="center">
 
-![DocuLens AI cover featuring the attendance page of the sample PDF](assets/readme-cover.svg)
+<img src="assets/readme-cover.svg" alt="DocuLens AI cover featuring the attendance page of the sample PDF" width="100%"/>
 
-A PDF says **184 visits**. Does that mean 184 different people? In the sample reading-room report, the next paragraph explains that the same person may appear in the count more than once. DocuLens lets you check that context, jump to the original page, and keep the distinction in your notes.
+# 🔎 DocuLens AI — Cited PDF Intelligence & Reading Workspace
 
-[Try the sample](#try-the-reading-room-sample) · [Run locally](#run-locally) · [How answers are built](#how-answers-are-built) · [Privacy](#privacy-and-limits)
+### Grounded RAG Q&A · Exact-Quote Verification · Local Phrase Search · Reading Notebook · Map-Reduce Summarization
 
-## Try the reading-room sample
+<p>
+  <img src="https://img.shields.io/badge/Python-3.11-1E293B?style=for-the-badge&logo=python"/>
+  <img src="https://img.shields.io/badge/Streamlit-1.67-1E293B?style=for-the-badge&logo=streamlit"/>
+  <img src="https://img.shields.io/badge/LangChain-RAG_Pipeline-1E293B?style=for-the-badge&logo=langchain"/>
+  <img src="https://img.shields.io/badge/OpenAI-GPT--4o--mini-10A37F?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/ChromaDB-Vector_Store-1E293B?style=for-the-badge"/>
+  <img src="https://img.shields.io/badge/Pytest-33_Passing-15803D?style=for-the-badge&logo=pytest"/>
+  <img src="https://img.shields.io/badge/Ruff-Checked-1E293B?style=for-the-badge&logo=ruff"/>
+  <img src="https://img.shields.io/badge/License-MIT-4F46E5?style=for-the-badge"/>
+</p>
+
+<p>
+  <a href="#-try-the-reading-room-sample">Try the Sample</a> ·
+  <a href="#-languages-models--tech-stack">Languages &amp; Models</a> ·
+  <a href="#-workspace-showcase">Workspace Showcase</a> ·
+  <a href="#-how-answers-are-built">How Answers Are Built</a> ·
+  <a href="#-run-locally">Run Locally</a> ·
+  <a href="#-privacy-and-limits">Privacy &amp; Limits</a>
+</p>
+
+</div>
+
+---
+
+A PDF says **184 visits**. Does that mean 184 different people? In the sample reading-room report, the next paragraph explains that the same person may appear in the count more than once. **DocuLens AI** lets you verify every answer against exact extracted quotes, jump straight to the physical PDF page, and capture reading notes without losing provenance.
+
+---
+
+## 🧠 Languages, Models & Tech Stack
+
+| Layer | Technologies & Models Used | Purpose in DocuLens AI |
+|---|---|---|
+| **Programming Languages** | **Python 3.11**, **CSS3**, **HTML5 / SVG**, **Dockerfile / YAML** | Application services, RAG orchestration, responsive light/dark styling, vector illustrations & CI/CD |
+| **Chat & Reasoning LLM** | **OpenAI `gpt-4o-mini`** *(default, configurable via `OPENAI_MODEL`)* | Structured-output Q&A (`function_calling` + Pydantic `Draft`/`Block`/`Evidence`), follow-up query rewriting, relevance guardrails & batch map-reduce synthesis |
+| **Embedding Model** | **OpenAI `text-embedding-3-small`** *(default, configurable via `OPENAI_EMBEDDING_MODEL`)* | Dense semantic chunk embeddings for cosine similarity retrieval |
+| **Vector Database** | **ChromaDB `1.5.9`** (`langchain-chroma`) | Ephemeral, SHA-256 deduplicated per-document/per-session vector collections (`top_k = 3`) |
+| **Orchestration & Validation** | **LangChain** (`1.5.2`), **Pydantic v2** | Recursive character splitting (`1,000` chars / `200` overlap), prompt templates & strict citation schema enforcement |
+| **PDF & Rendering Engines** | **PyPDF `7.2.0`** (`PyPDFLoader`), **PyPDFium2 `5.15.2`** | Page-preserving text extraction and crisp physical page image previews |
+| **Frontend Framework** | **Streamlit `1.67.0`** | 5-view interactive workspace with custom Indigo-Slate light/dark theming |
+| **Quality & Testing** | **Pytest `9.2.0`** (`33/33` tests), **Ruff `0.17.6`**, **GitHub Actions** | Unit, security, citation-guard, OpenAI adapter, UI & reading-lifecycle verification |
+
+---
+
+## 🎯 Try the Reading-Room Sample (No API Key Needed)
 
 1. Launch the app and choose **Open sample PDF**. It opens the original three-page [Northbank pilot report](sample_data/sample_document.pdf) and searches for `visits`.
-2. Change the phrase to `184 visits`. **Find text** highlights the first occurrence on each matching page and counts all occurrences. Choose **View page** to inspect page 2, or switch to **Extracted text** to read its selectable text.
-3. Choose **Save passage**, open **Notebook**, and add a note such as “Door counts include repeat visitors.” **Export notebook** downloads the passage, physical page number, document name, and your note as Markdown.
+2. Change the phrase to `184 visits`. **Find text** highlights the first occurrence on each matching page and counts all occurrences. Choose **View page** to inspect page 2, or switch to **Extracted text** to read selectable text.
+3. Choose **Save passage**, open **Notebook**, and add a note such as *"Door counts include repeat visitors."* **Export notebook** downloads the passage, physical page number, document name, and your note as Markdown.
 
-This walkthrough runs locally without an API key. The report is fictional and included so anyone can reproduce it.
+---
 
-![The live phrase search for 184 visits in the sample PDF](docs/screenshots/search.png)
+## 📸 Workspace Showcase
 
-## Run locally
+<table>
+<tr>
+<td width="50%" align="center">
+  <img src="docs/screenshots/workspace.png" alt="Welcome screen with upload and one-click sample actions" width="100%"/>
+  <br/><sub><b>Workspace Home</b> — Upload any text PDF (up to 20 MiB) or launch the built-in sample</sub>
+</td>
+<td width="50%" align="center">
+  <img src="docs/screenshots/search.png" alt="Live phrase search for 184 visits in the sample PDF" width="100%"/>
+  <br/><sub><b>Find Text</b> — Literal phrase search with match counts, highlighting &amp; page jump</sub>
+</td>
+</tr>
+<tr>
+<td width="50%" align="center">
+  <img src="docs/screenshots/notebook.png" alt="Reading notebook with saved passage and reader note" width="100%"/>
+  <br/><sub><b>Reading Notebook</b> — Curate cited passages with personal notes &amp; Markdown export</sub>
+</td>
+<td width="50%" align="center">
+  <img src="docs/screenshots/preview.png" alt="PDF preview rendering page two of the report" width="100%"/>
+  <br/><sub><b>PDF Preview</b> — Step through rendered physical pages or inspect extracted page text</sub>
+</td>
+</tr>
+</table>
 
-Use Python 3.11. From the repository root on Windows, run these PowerShell commands.
+---
+
+## 🧭 Five Integrated Workspace Views
+
+| View | What You Can Do | Execution / API |
+|---|---|---|
+| **Chat** | Ask a question or follow-up, inspect the top 3 retrieved passages in the **Source explorer**, jump to cited pages, and export conversation + evidence as Markdown. | OpenAI (`gpt-4o-mini` + `text-embedding-3-small`) |
+| **Find text** | Search words or exact phrases across extracted pages, inspect matches per page, and save excerpts straight to your Notebook. | 100% Local |
+| **Notebook** | Collect passages from search or chat evidence, edit notes, revisit the physical source page, and download a Markdown study sheet. | 100% Local |
+| **PDF preview** | Step through rendered physical PDF pages (`PyPDFium2`), switch to extracted text, and download the original document. | 100% Local |
+| **Overview** | Inspect file metadata, chunk count & SHA-256 status; generate document-wide summaries, key points, concepts, study questions, FAQs, or conclusions. | Local metadata + OpenAI map-reduce |
+
+---
+
+## 🔄 How Answers Are Built
+
+```mermaid
+flowchart LR
+    A[PDF Upload] --> B[Validate & Extract Pages<br/>PyPDF + Limits]
+    B --> C[Local Phrase Search]
+    C --> N[Reading Notebook]
+    B --> D[Recursive Chunks<br/>1000 chars · 200 overlap]
+    D --> E[OpenAI Embeddings<br/>text-embedding-3-small]
+    E --> F[Session ChromaDB Collection<br/>SHA-256 Deduplicated]
+    Q[Question / Follow-up] --> R[Query Rewrite<br/>gpt-4o-mini]
+    R --> F
+    F --> G[Top 3 Passages]
+    G --> H[Relevance Guard &<br/>Exact-Quote Validation]
+    H --> I[Page-Cited Answer]
+    I --> N
+    D --> J[Batch Map-Reduce Analysis<br/>6-Chunk Groups]
+```
+
+- **Retrieval:** `PyPDFLoader` extracts text page by page. A recursive character splitter targets `1,000` characters with `200` characters of overlap. OpenAI `text-embedding-3-small` embeds the chunks and `ChromaDB` stores them in an ephemeral per-session collection keyed by SHA-256 document fingerprint.
+- **Fail-Closed Citations:** For follow-ups, the last 3 conversation turns help form a standalone query. A relevance guard verifies evidence exists before drafting; every answer block requires verified `source_id` + verbatim `quote` substrings present in retrieved context, and only the application injects `[Page N]` markers.
+- **Whole-Document Analysis:** Overview actions map across every chunk in batches of 6 and iteratively condense source-backed notes in batches of 12 without losing page provenance. See [architecture notes](docs/architecture.md) for tradeoffs.
+
+---
+
+## 🛠️ Run Locally
+
+Use **Python 3.11**. From the repository root on Windows (PowerShell):
 
 ```powershell
 python -m venv .venv
@@ -27,7 +132,7 @@ python -m venv .venv
 ```
 
 <details>
-<summary>macOS or Linux</summary>
+<summary><b>macOS or Linux setup</b></summary>
 
 ```sh
 python3.11 -m venv .venv
@@ -38,76 +143,32 @@ python -m streamlit run app.py
 
 </details>
 
-Open the localhost URL printed by Streamlit. To enable AI, copy `.env.example` to `.env`, set `OPENAI_API_KEY`, restart, and choose **Verify connection**. Then choose **Index document** or upload a PDF. The defaults are `gpt-4o-mini` for chat and `text-embedding-3-small` for embeddings. Use models available to your OpenAI account.
+To enable AI Chat & Overview analysis, copy `.env.example` to `.env`, set `OPENAI_API_KEY`, restart, and click **Verify connection** in the sidebar.
 
-## Choose a workspace view
+---
 
-| View | What you can do | API usage |
-| --- | --- | --- |
-| **Find text** | Search words or literal phrases across extracted pages, inspect the first match per page, and save excerpts. Case and line breaks can vary. | Local |
-| **Notebook** | Collect passages from search or chat evidence, add your own notes, revisit the source page, and export Markdown. | Local |
-| **PDF preview** | Step through physical pages, switch between the rendered PDF and extracted text, and download the original. | Local |
-| **Chat** | Ask a question or follow-up, inspect the three closest passages, open cited pages, and export the conversation with evidence. | OpenAI |
-| **Overview** | Inspect file and processing details. Generate a document-wide summary, key points, concepts, study questions, FAQs, or conclusions. | Local details, OpenAI analysis |
-
-<details>
-<summary>See the workspace, notebook and original page</summary>
-
-**Workspace**
-
-![Welcome screen with upload and one-click sample actions](docs/screenshots/workspace.png)
-
-**Reading notebook**
-
-![A saved passage from page two with an editable reader note](docs/screenshots/notebook.png)
-
-**PDF preview**
-
-![Page two of the original report rendered in the app](docs/screenshots/preview.png)
-
-</details>
-
-## How answers are built
-
-```mermaid
-flowchart LR
-    A[PDF] --> B[Validate and extract pages]
-    B --> C[Local phrase search]
-    C --> N[Reading notebook]
-    B --> D[Overlapping chunks]
-    D --> E[OpenAI embeddings]
-    E --> F[Session Chroma collection]
-    Q[Question or follow-up] --> F
-    F --> G[Top three passages]
-    G --> H[Relevance and quote checks]
-    H --> I[Page-cited chat answer]
-    I --> N
-    D --> J[Whole-document batch analysis]
-```
-
-**Retrieval.** PyPDFLoader extracts text page by page. A recursive splitter targets 1,000 characters with 200 characters of overlap. OpenAI embeds the chunks and Chroma stores them in an ephemeral collection unique to the open document and session. A SHA-256 fingerprint prevents duplicate indexing.
-
-**Citations.** For a follow-up, recent conversation helps form a standalone query. The answer model receives retrieved excerpts as factual evidence. The app checks each returned source ID and supporting quote, then supplies the physical page number from document metadata. The default relevance guard can return an insufficient-evidence response. Lower cosine distance means a closer vector match.
-
-**Full-document work.** Overview actions read all extracted chunks in groups of six. A reduction step condenses source-backed notes while retaining their page references. The implementation and tradeoffs are in the [architecture notes](docs/architecture.md).
-
-## Project map
+## 📁 Project Map
 
 ```text
-app.py                  Streamlit entry point
-config/                 Model names, limits and environment validation
-src/services/           PDF processing, retrieval, summaries, search and notebook export
-src/ui/                 Chat, search, notebook, source explorer, overview and preview
-src/prompts/            Grounding and relevance instructions
-src/utils/              Session lifecycle, validation, logging and formatting
-assets/                 Visual identity, illustrations and responsive styles
-sample_data/            Original PDF and evaluation questions
-tests/                  Unit, integration, OpenAI adapter and interface tests
-docs/                   User guide, architecture and screenshots from the app
-.github/workflows/      GitHub Actions checks
+DocuLens-AI/
+├── app.py                  # Streamlit workspace entry point (5 integrated views)
+├── config/settings.py      # Validated model names, chunk limits & environment config
+├── src/
+│   ├── prompts/            # Grounding, query-rewrite & relevance-guard prompts
+│   ├── services/           # PDF loader, text splitter, Chroma store, RAG engine, summarizer & notebook
+│   ├── ui/                 # Chat, Find text, Notebook, Source explorer, Overview & PDF preview
+│   └── utils/              # Session lifecycle, input validation, logging & formatting
+├── assets/                 # Visual identity, SVG illustrations & responsive light/dark CSS
+├── sample_data/            # Northbank pilot report PDF & evaluation questions
+├── tests/                  # 33 unit, citation-guard, security, OpenAI adapter & UI tests
+├── docs/                   # User guide, architecture notes & UI screenshots
+├── Dockerfile              # Containerized Streamlit runtime
+└── .github/workflows/ci.yml
 ```
 
-## Verification
+---
+
+## ✅ Verification & Testing
 
 ```sh
 python -m pytest -q
@@ -115,25 +176,26 @@ python -m ruff check .
 python -m ruff format --check .
 ```
 
-Tests exercise actual PDF extraction, splitting and ephemeral Chroma collections. Mocked OpenAI HTTP responses cover the production chat and embedding adapters without consuming API credit. Reading tests cover page numbering, literal phrase matching, notebook export and document replacement. To evaluate a configured model with the sample, use the [answerable and unanswerable questions](sample_data/evaluation.md).
+All **33 automated tests** pass (`pytest`), covering actual PDF extraction, recursive splitting, ephemeral Chroma collections, fail-closed citation guards, mocked OpenAI chat/embedding adapters, literal phrase search, notebook export, and security/limit checks. Evaluate any configured model using [evaluation questions](sample_data/evaluation.md).
 
-## Privacy and limits
+---
 
-- Phrase search, page rendering and notebook editing run on the app host. A browser session holds one active PDF. Replacing or removing it clears its chat, saved passages, notes and index. Export anything you want to keep.
-- Indexing sends document text to OpenAI. AI chat sends questions and retrieved excerpts. Follow-up reformulation uses recent conversation. Full-document analysis sends all extracted chunks in batches. These calls require network access and may incur charges.
-- The default upload limit is 20 MiB, with ceilings of 500 pages and two million extracted characters. Unlock encrypted PDFs before upload. Scans need external OCR, and complex tables may lose their layout.
-- Exact-quote validation checks where evidence came from. A model can still misinterpret it, and retrieval can miss a passage. Use the page viewer to inspect the original.
-- The required LangChain Community dependency emits an upstream sunset warning. Optional OCR and layout-aware table extraction are candidates for future work.
+## 🔒 Privacy, Limits & Deployment
 
-On Windows with Python 3.11, all 33 automated tests passed. The browser walkthrough covered desktop, mobile and dark mode, including an actual notebook download. Live OpenAI generation and Docker execution were outside this verification run.
+- **Local vs. API Scope:** Phrase search, PDF page rendering, and notebook editing run locally on the app host. Indexing, AI chat, and Overview analysis send extracted chunks/queries to OpenAI and may incur API charges.
+- **Upload Ceilings:** Default `20 MiB` upload limit, `500` pages max, and `2,000,000` extracted characters max (configurable `MAX_FILE_SIZE_MB` up to `200`). Encrypted PDFs and image-only scans without selectable text are rejected cleanly.
+- **Docker:**
+  ```sh
+  docker build -t doculens-ai .
+  docker run --rm --env-file .env -p 127.0.0.1:8501:8501 doculens-ai
+  ```
+- **Streamlit Community Cloud:** Select `app.py` with **Python 3.11**, and configure `OPENAI_API_KEY` in Secrets (optional — the sample walkthrough, Find Text, PDF Preview, and Notebook work without an API key).
 
-## Deployment and configuration
+---
 
-```sh
-docker build -t doculens-ai .
-docker run --rm --env-file .env -p 127.0.0.1:8501:8501 doculens-ai
-```
+## 👨‍💻 Author & License
 
-For Streamlit Community Cloud, select `app.py` and Python 3.11, then configure `OPENAI_API_KEY` in the platform’s Secrets settings. Keep the key out of Git. Hosted access can consume the configured account’s quota.
-
-The [user guide](docs/user_guide.md) covers environment settings, everyday actions, and troubleshooting. The project uses the [MIT License](LICENSE).
+**Aditya Kumar** — 2026 B.Tech AI & Data Science Graduate  
+- **GitHub:** [@adityasingh300](https://github.com/adityasingh300) · **Portfolio:** [aditya-kumar-portfolios.netlify.app](https://aditya-kumar-portfolios.netlify.app/) · **LinkedIn:** [aditya-kumar6](https://www.linkedin.com/in/aditya-kumar6/)
+- Detailed usage & troubleshooting: [User Guide](docs/user_guide.md) · Architecture: [Architecture Notes](docs/architecture.md)
+- Licensed under the [MIT License](LICENSE).
